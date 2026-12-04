@@ -14,6 +14,7 @@ import { AgentsPanel } from "@/components/agents-panel";
 import { PlansPanel } from "@/components/plans-panel";
 import { ActivationCodesPanel } from "@/components/activation-codes-panel";
 import { AiCallStatsPanel } from "@/components/ai-call-stats-panel";
+import { SuiShouZhuanLicensesPanel } from "@/components/suishouzhuan-licenses-panel";
 
 type AdminView =
   | "overview"
@@ -27,7 +28,8 @@ type AdminView =
   | "settings"
   | "agents"
   | "plans"
-  | "activationCodes";
+  | "activationCodes"
+  | "suishouzhuanLicenses";
 
 type MenuItem = {
   key: AdminView;
@@ -48,6 +50,7 @@ const menuItems: MenuItem[] = [
   { key: "agents", label: "代理管理" },
   { key: "plans", label: "套餐管理" },
   { key: "activationCodes", label: "激活码管理" },
+  { key: "suishouzhuanLicenses", label: "随手转卡密", badge: "New" },
 ];
 
 export function AdminShell() {
@@ -291,6 +294,8 @@ function renderContent(activeView: AdminView) {
       return <PlansPanel />;
     case "activationCodes":
       return <ActivationCodesPanel />;
+    case "suishouzhuanLicenses":
+      return <SuiShouZhuanLicensesPanel />;
     case "overview":
       return <OverviewPanel />;
     default:
